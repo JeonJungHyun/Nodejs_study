@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>자동차 목록</title>
+    <style>
+        /* 표를 깔끔하게 만들어주는 필수 디자인 스타일 */
+        table {
+            width: 100%;
+            max-width: 650px;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            border-bottom: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: #f5f5f5;
+            font-weight: bold;
+            color: #333;
+        }
+        button {
+            margin-right: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>자동차 목록</h1>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>🚗 차량 이름</th>
+                <th>💰 가격(만원)</th>
+                <th>🏢 제조 회사</th>
+                <th>⚙️ 관리 </th>
+            </tr>
+        </thead>
+        <tbody>
+            <% carList.forEach(function(car, i) { %>
+                <tr>
+                    <td><%= car.name %></td>
+                    <td><%= car.price %></td>
+                    <td><%= car.company %></td>
+                    <td>
+                        <a href="/update?_id=<%=car._id%>"><button>수정</button></a>
+                        <a href="/delete?_id=<%=car._id%>"><button>Delete</button></a>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</body>
+</html>

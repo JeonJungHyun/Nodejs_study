@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>차량 정보 수정</title>
+</head>
+<body>
+    <h1>차량 정보 수정하기</h1>
+    <hr>
+    <form action="/update" method="POST">
+        
+        <input type="hidden" name="_id" value="<%= car._id %>">
+
+        <div>
+            <label>차량 이름:</label>
+            <input type="text" name="name" value="<%= car.name %>" required>
+        </div>
+        <br>
+        <div>
+            <label>차량 가격(만원):</label>
+            <input type="number" name="price" value="<%= car.price %>" required>
+        </div>
+        <br>
+        <div>
+            <label>제조 회사:</label>
+            <input type="text" name="company" value="<%= car.company %>" required>
+        </div>
+        <br>
+        <div>
+            <label>출시 연도:</label>
+            <input type="number" name="year" value="<%= car.year %>" required>
+        </div>
+        <br>
+        <button type="submit">수정 완료</button>
+        <a href="/list"><button type="button">취소</button></a>
+    </form>
+</body>
+</html>

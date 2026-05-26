@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>자동차 목록</h1>
+    <div>
+        <ul>
+            <% carList.forEach(function(car, i) { %>
+                <li>
+                    <%= car.name%> | <%= car.price%> | <%= car.company%>
+                    <a href="/delete?_id=<%=car._id%>"><button>Delete</button> </a>
+                </li>
+            <% }) %>
+        </ul>
+    </div>
+</body>
+</html>
